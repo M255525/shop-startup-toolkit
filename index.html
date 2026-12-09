@@ -52,7 +52,7 @@ button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:
 <style>
 #marqueeBar{position:fixed;top:0;left:0;right:0;height:34px;background:var(--blue);z-index:60;overflow:hidden;display:none;align-items:center}
 #marqueeBar.show{display:flex}
-#marqueeTrack{display:inline-block;white-space:nowrap;padding-left:100%;font-size:15px;font-weight:700;color:light-dark(#fff,#12161d);animation:mq 30s linear infinite}
+#marqueeTrack{display:inline-block;white-space:nowrap;padding-left:100%;font-size:15px;font-weight:700;color:light-dark(#fff,#12161d);animation:mq 20s linear infinite}
 #marqueeBar:hover #marqueeTrack{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#marqueeTrack{animation:mq 90s linear infinite!important}}
@@ -466,7 +466,7 @@ $('foot').innerHTML='👤 創作者 Mark Tsai（蔡豐全）・<a href="manual.h
 (function initMarquee(){const URL_='https://script.google.com/macros/s/AKfycbwKX0DNNbY8y4nf90BFTHtxgfqJcHHcZasRrgycl4QAe52_hkjMWSkYk4xOsqU-JPCROw/exec';
  const bar=$('marqueeBar'),track=$('marqueeTrack');let last=null;
  const addText=(c,text)=>{const re=/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;let li=0,m;while((m=re.exec(text))){if(m.index>li)c.appendChild(document.createTextNode(text.slice(li,m.index)));const a=document.createElement('a');a.href=m[2];a.textContent=m[1];a.target='_blank';a.rel='noopener noreferrer';a.style.color='inherit';c.appendChild(a);li=re.lastIndex}if(li<text.length)c.appendChild(document.createTextNode(text.slice(li)))};
- const render=items=>{if(!items||!items.length)return;const k=JSON.stringify(items);if(k===last)return;last=k;track.innerHTML='';const fr=document.createDocumentFragment();const pass=()=>items.forEach((it,i)=>{if(i)fr.appendChild(document.createTextNode('　★　'));addText(fr,String(it))});pass();fr.appendChild(document.createTextNode('　★　'));pass();track.appendChild(fr);bar.classList.add('show');document.body.classList.add('has-marquee');track.style.animationDuration=Math.max(track.scrollWidth/2/60,12)+'s'};
+ const render=items=>{if(!items||!items.length)return;const k=JSON.stringify(items);if(k===last)return;last=k;track.innerHTML='';const fr=document.createDocumentFragment();const pass=()=>items.forEach((it,i)=>{if(i)fr.appendChild(document.createTextNode('　★　'));addText(fr,String(it))});pass();fr.appendChild(document.createTextNode('　★　'));pass();track.appendChild(fr);bar.classList.add('show');document.body.classList.add('has-marquee');track.style.animationDuration=Math.max(track.scrollWidth/2/90,8)+'s'};
  const fetchM=()=>{try{fetch(URL_,{method:'POST',body:JSON.stringify({serial:''})}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.marquee)&&d.marquee.length){ls('marquee',JSON.stringify(d.marquee));render(d.marquee)}}).catch(()=>{})}catch(e){}};
  try{render(JSON.parse(lg('marquee')||'[]'))}catch(e){}fetchM();setInterval(fetchM,20*60*1000)})();
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._dp=e});
