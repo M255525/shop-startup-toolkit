@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開店創業工具包</title>
+<meta name="claude:search" content="開店創業六合一互動工具：OGSM 年度策略規劃表、店面選址加權評分、開店前置檢核清單、餐飲店經營評估試算（租金負擔與回本期）、餐飲菜單組合收支平衡計算機、月度經營健檢燈號。使用者可輸入資料即時看到評分、進度、損益兩平營業額與菜單工程四象限圖，並複製成 Markdown。內建早午餐店、咖啡館、麵食館、便當店四個完整案例可一鍵套用。介面像店面遮雨棚配色的工作表，適合創業課程教學使用。">
+<meta name="description" content="開店創業六合一工具：開店前置清單、選址評估、經營評估試算、菜單收支平衡、月度健檢、OGSM 年度計畫，內建四個完整案例。">
+<meta name="theme-color" content="#d9472b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 實用、親切的開店教練，像顧問發給學員的工作單
+   IDEA: 店面遮雨棚＋點餐收據：上方紅白條紋棚，下方是一張張可填寫的工作單
+   PICTURE: 每個分頁本身就是工具；結果數字放大在輸入旁
+   COLOUR and TYPE: 白底、番茄紅 #d9472b 主色、深藍 #1f3a5f 輔色、芥黃 #f2b134 點綴；Noto Sans TC
+   LAYOUT: 頂部棚＋標題＋分頁列；每頁左側輸入、右側即時結果；600px 以下單欄 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161d);--ink:light-dark(#1b1d22,#eef0f3);--mut:light-dark(#5d636e,#a5acb8);--red:#d9472b;--blue:light-dark(#1f3a5f,#8fb3e3);--gold:#f2b134;--card:light-dark(#f6f7f9,#1b212b);--line:light-dark(#dfe3e8,#2d3542);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-top:var(--mq,0px)}
+body.has-marquee{--mq:34px}html[data-fsize=xl] body{zoom:1.15}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:900}h3{font-size:18px;font-weight:700}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:9px 14px;min-height:44px}
+.btn{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.awning{height:46px;background:repeating-linear-gradient(90deg,var(--red) 0 48px,#fff 48px 96px);position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 24px 0,var(--red) 23px,transparent 24px) 0 0/96px 14px repeat-x,radial-gradient(circle at 24px 0,#fff 23px,transparent 24px) 48px 0/96px 14px repeat-x;filter:drop-shadow(0 3px 2px rgba(0,0,0,.15))}
+.hero{padding-top:44px}.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900}
+.hero p{max-width:62ch;color:var(--mut);margin:12px 0 0}
+.case{margin-top:18px;max-width:720px;background:var(--card);border-radius:12px;padding:12px 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tabs a{flex:1 1 180px;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.tabs a b{display:block;font-size:17px}.tabs a span{font-size:13px;color:var(--mut)}
+.tabs a[aria-current=page]{border-color:var(--red);background:var(--bg);box-shadow:0 4px 0 var(--red)}
+</style>
+<style>
+#marqueeBar{position:fixed;top:0;left:0;right:0;height:34px;background:var(--blue);z-index:60;overflow:hidden;display:none;align-items:center}
+#marqueeBar.show{display:flex}
+#marqueeTrack{display:inline-block;white-space:nowrap;padding-left:100%;font-size:15px;font-weight:700;color:light-dark(#fff,#12161d);animation:mq 30s linear infinite}
+#marqueeBar:hover #marqueeTrack{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#marqueeTrack{animation:mq 90s linear infinite!important}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:6px}
+.tools a,.tools button{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:0 12px;min-height:44px;background:var(--card)}
+.warn-line{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.warn-line button,.linkbtn{background:none;border:0;padding:0 2px;min-height:0;color:var(--red);font-weight:700;text-decoration:underline;font-size:inherit}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;z-index:80;padding:6vh 12px;overflow:auto}
+#modal.show{display:flex}
+#modalBox{background:var(--bg);color:var(--ink);border-radius:14px;max-width:560px;width:100%;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#modalBox h2{font-size:22px;margin-bottom:8px}#modalBox ul{padding-left:1.2em}#modalBox li{margin:6px 0}
+.vstack{display:grid;gap:8px;margin-top:10px}.vstack a{text-align:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;font-weight:700}
+.set-sec{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card)}
+.set-sec>summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;padding:10px 12px;font-weight:700;min-height:46px}
+.set-sec>summary::-webkit-details-marker{display:none}.set-sec>summary::after{content:"▸"}.set-sec[open]>summary::after{transform:rotate(90deg)}
+.set-sec .sst{flex:1 1 0}.set-sec .ssv{font-weight:400;font-size:13px;color:var(--mut)}
+.set-body{padding:0 12px 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:90;font-weight:700;max-width:calc(100vw - 32px)}
+.foot{text-align:center;font-size:13px;color:var(--mut);margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}.foot a{color:var(--red);margin:0 4px}
+</style>
+<div id="marqueeBar"><div id="marqueeTrack"></div></div>
+<div class="awning" aria-hidden="true"></div>
+<header class="band hero"><div class="wrap">
+<div class="tools"><a href="manual.html">📖 操作手冊</a><button data-act="settings" aria-label="常用設定">⚙ 設定</button></div>
+<h1>開店六步工具包：從選店面到每月健檢</h1>
+<p>創業顧問課程配套工具。每一頁對應一集教學影片，邊看邊填，資料會自動保存在這台裝置的瀏覽器裡，也可以一鍵複製成 Markdown 貼進筆記或報告。</p>
+<p class="warn-line">燈號與比例門檻是餐飲業一般經驗值，範例店家與數字都是虛構的；本工具不是會計、稅務或法律建議<button data-act="warn">⚠ 使用警語</button></p>
+<div class="case"><label for="caseSel" style="font-size:14px;color:var(--ink);font-weight:700">套用完整範例（6 個工具一次填好）</label><div class="row" style="margin-top:4px"><select id="caseSel" style="flex:1 1 260px;width:auto"></select><button class="btn" id="caseGo">套用範例</button></div><p class="note" id="caseInfo" style="margin:6px 0 0"></p></div>
+<nav class="tabs" aria-label="工具分頁">
+<a href="#prep" data-t="prep"><b>① 開店前置清單</b><span>EP.09｜第一次開店從哪開始</span></a>
+<a href="#site" data-t="site"><b>② 開店選址評估</b><span>EP.08｜店面該選哪一間</span></a>
+<a href="#rent" data-t="rent"><b>③ 經營評估試算</b><span>EP.11｜這間店面租得起嗎</span></a>
+<a href="#menu" data-t="menu"><b>④ 菜單收支平衡計算機</b><span>EP.10｜哪道菜真的在賺錢</span></a>
+<a href="#check" data-t="check"><b>⑤ 月度健檢</b><span>EP.12｜每月看懂店的體質</span></a>
+<a href="#ogsm" data-t="ogsm"><b>⑥ OGSM 策略規劃表</b><span>EP.07｜開店後的年度計畫</span></a>
+</nav>
+</div></header>
+
+<style>
+.pane{display:none}.pane.on{display:block}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.vid{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;background:var(--blue);padding:10px 14px;border-radius:999px;font-weight:700;min-height:44px}
+:root[data-theme=dark] .vid,.vid{color:light-dark(#fff,#12161d)}
+.vid::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.why{background:var(--card);border-left:5px solid var(--gold);padding:12px 16px;border-radius:0 10px 10px 0;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.res{position:sticky;top:12px;background:var(--card);border-radius:16px;padding:20px;border-top:6px solid var(--red)}
+.big{font-size:clamp(34px,5vw,48px);font-weight:900;line-height:1.05;color:var(--red);font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+.del{min-width:44px;padding:0;color:var(--mut)}
+.warn{color:var(--red);font-size:14px;margin:4px 0}.good{color:var(--ok);font-size:14px;margin:4px 0}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.msg{font-size:13px;color:var(--ok);min-height:1.2em}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.res{position:static}}
+</style>
+<main class="band" style="padding-top:8px"><div class="wrap">
+
+<!-- ① 前置清單 -->
+<section class="pane" id="p-prep">
+<div class="head"><div><h2>開店前置清單</h2><p class="note">依時間軸逐項打勾，右邊看整體進度與還卡住的關卡。</p></div>
+<a class="vid" href="https://youtu.be/AxjNcX_JggA" target="_blank" rel="noopener">看 EP.09 教學影片</a></div>
+<div class="why"><b>為什麼要用清單？</b>第一次開店最常見的狀況不是「不會做」，而是「忘了做」，例如裝潢完才發現店面的使用分區不能開餐飲。把事情排成時間軸，就像出國前的行李清單，照順序勾就不會漏。</div>
+<div class="grid"><div id="prepList"></div>
+<aside class="res"><h3>整體完成度</h3><div class="big" id="prepPct">0%</div><div class="bar" style="margin:10px 0 16px"><i id="prepBar"></i></div><div id="prepPhase"></div>
+<div class="box" style="margin-top:14px"><label for="prepNew">新增自訂事項（加在「開幕前一個月」）</label><div class="row" style="margin-top:0"><input id="prepNew" placeholder="例如：訂製員工制服"><button class="btn" id="prepAdd">新增</button></div></div>
+<div class="row"><button data-copy="prep">複製未完成清單</button><button id="prepReset">全部取消勾選</button></div><div class="msg" id="msg-prep"></div></aside></div>
+</section>
+
+<!-- ② 選址 -->
+<section class="pane" id="p-site">
+<div class="head"><div><h2>開店選址評估</h2><p class="note">把每間候選店面用同一把尺打分數，再看租金占營收比例是否撐得住。</p></div>
+<a class="vid" href="https://youtu.be/M3RQM6FKh14" target="_blank" rel="noopener">看 EP.08 教學影片</a></div>
+<div class="why"><b>加權評分（Weighted Scoring）是什麼？</b>就是「重要的事情分數算比較重」。例如你覺得人流量比停車重要，就把人流量權重設 5、停車設 2，最後總分會更貼近你真正在意的事。<b>租金占營收比</b>則像體檢指標，餐飲業一般建議控制在約 10%～15% 以內，超過就要很小心。</div>
+<div class="grid"><div>
+<div class="box"><h3 style="margin-bottom:8px">候選店面名稱</h3><div class="f2" id="siteNames"></div></div>
+<div class="box scroll"><h3 style="margin-bottom:4px">評分表（1 最差～5 最好）</h3><p class="note" style="margin:0 0 8px">權重 1～5，代表這項對你有多重要。範例資料，請改成你的實際觀察。</p><table id="siteTbl"></table></div>
+<div class="box scroll"><h3 style="margin-bottom:8px">營收試算（估算租金負擔）</h3><table id="siteFin"></table></div>
+</div>
+<aside class="res"><h3>推薦順序</h3><div id="siteRank"></div><p class="note">分數 = Σ(權重 × 分數) ÷ Σ(權重 × 5) × 100</p><div class="row"><button data-copy="site">複製評估結果</button></div><div class="msg" id="msg-site"></div></aside></div>
+</section>
+
+<!-- ③ 經營評估 -->
+<section class="pane" id="p-rent">
+<div class="head"><div><h2>餐飲店經營評估試算</h2><p class="note">簽約前先算一次：用座位數、翻桌率、客單價推估營收，看這個租金扛不扛得住。</p></div>
+<a class="vid" href="https://youtu.be/uJq39okxdxg" target="_blank" rel="noopener">看 EP.11 教學影片</a></div>
+<div class="why"><b>翻桌率</b>是「一個座位一天平均坐幾輪客人」，例如 30 個座位、翻桌率 2.5，一天大約 75 位客人。<b>回本期</b>是開店投入的錢（裝潢、設備、押金）要靠每月獲利賺幾個月才拿得回來。房東開的價格不是重點，重點是你的營收撐不撐得起。</div>
+<div class="grid"><div>
+<div class="box"><h3 style="margin-bottom:8px">店面與營運條件</h3><p class="note" style="margin:0 0 8px">範例資料：25 坪早午餐店。</p><div class="f2" id="rIn1"></div></div>
+<div class="box"><h3 style="margin-bottom:8px">每月成本與開辦投入</h3><div class="f2" id="rIn2"></div></div>
+<div class="box scroll"><h3 style="margin-bottom:8px">三種情境比較</h3><table id="rScen"></table></div>
+</div>
+<aside class="res"><h3>判斷結果</h3><div class="big" id="rVerdict">—</div><p class="note" id="rWhy" style="margin:8px 0 12px"></p><div id="rSum"></div><div class="row"><button data-copy="rent">複製試算結果</button></div><div class="msg" id="msg-rent"></div></aside></div>
+</section>
+
+<!-- ⑤ 月度健檢 -->
+<section class="pane" id="p-check">
+<div class="head"><div><h2>月度健檢</h2><p class="note">每月填一次本月與上月數字，看哪些指標亮紅燈。</p></div>
+<a class="vid" href="https://youtu.be/Vp0N5ZUSFwY" target="_blank" rel="noopener">看 EP.12 教學影片</a></div>
+<div class="why"><b>主要成本（Prime Cost）</b>＝食材＋人事，是餐飲店最大的兩筆錢，常見經驗值是不超過營收的 60%～65%。其他燈號基準也都是業界常用的參考範圍，可依你的業態調整，就像健康檢查的紅字：不代表一定生病，但值得追問原因。</div>
+<div class="grid"><div>
+<div class="box scroll"><h3 style="margin-bottom:4px">本月 vs 上月</h3><p class="note" style="margin:0 0 8px">範例資料，單位：元／人。</p><table id="cTbl"></table></div>
+<div class="box"><h3 style="margin-bottom:8px">指標燈號</h3><div id="cLights"></div></div>
+</div>
+<aside class="res"><h3>本月健康分數</h3><div class="big" id="cScore">—</div><div class="bar" style="margin:10px 0 14px"><i id="cBar"></i></div><div id="cAdvice"></div><div class="row"><button data-copy="check">複製健檢報告</button></div><div class="msg" id="msg-check"></div></aside></div>
+</section>
+
+<!-- ③ OGSM -->
+<section class="pane" id="p-ogsm">
+<div class="head"><div><h2>OGSM 策略規劃表</h2><p class="note">一頁寫完開店後第一年的方向、數字目標、做法與追蹤方式。</p></div>
+<a class="vid" href="https://youtu.be/LTgiRQ609-8" target="_blank" rel="noopener">看 EP.07 教學影片</a></div>
+<div class="why"><b>OGSM 四個字母</b>：<b>O</b>bjective 目的（想變成什麼樣的店，用文字描述）→ <b>G</b>oals 目標（可量化的數字，例如月營收 45 萬）→ <b>S</b>trategies 策略（要選擇怎麼做）→ <b>M</b>easures 衡量（每週看什麼數字確認有沒有走在路上）。比喻：O 是目的地，G 是里程碑，S 是路線，M 是儀表板。</div>
+<div class="grid"><div>
+<div class="box"><label for="oText">O｜目的：一年後，這家店想成為什麼？</label><textarea id="oText" rows="2" data-p="ogsm.o"></textarea></div>
+<div class="box"><h3>G｜目標（要有數字和期限）</h3><div id="gList"></div><button id="gAdd" style="margin-top:8px">＋新增目標</button></div>
+<div class="box"><h3>S＋M｜策略與衡量指標</h3><div id="sList"></div><button id="sAdd" style="margin-top:8px">＋新增策略</button></div>
+</div>
+<aside class="res"><h3>健檢結果</h3><div id="ogsmCheck"></div><div id="ogsmView" class="scroll" style="margin-top:12px"></div><div class="row"><button data-copy="ogsm">複製成 Markdown</button></div><div class="msg" id="msg-ogsm"></div></aside></div>
+</section>
+
+<!-- ④ 菜單 -->
+<section class="pane" id="p-menu">
+<div class="head"><div><h2>菜單組合收支平衡計算機</h2><p class="note">算出每道菜真正賺多少、每月要做到多少營業額才不賠錢。</p></div>
+<a class="vid" href="https://youtu.be/-xeaoxbqqAE" target="_blank" rel="noopener">看 EP.10 教學影片</a></div>
+<div class="why"><b>邊際貢獻（Contribution Margin）</b>＝售價 − 食材成本，也就是「每賣一份，能拿來付房租人事的錢」。<b>損益兩平點（Break-even）</b>就是這些錢剛好付完固定開銷的營業額。<b>菜單工程四象限</b>：明星（好賣又好賺）、耕馬（好賣但薄利）、謎題（好賺但不好賣）、瘦狗（都不好），幫你決定哪道該推、該漲價或該下架。</div>
+<div class="grid"><div>
+<div class="box scroll"><h3 style="margin-bottom:4px">菜色資料（每月）</h3><p class="note" style="margin:0 0 8px">範例資料：一家小型麵食店。</p><table id="mTbl"></table><button id="mAdd" style="margin-top:8px">＋新增菜色</button></div>
+<div class="box"><h3 style="margin-bottom:8px">每月固定成本</h3><div class="f2" id="mFix"></div></div>
+<div class="box"><h3>菜單工程四象限</h3><p class="note" style="margin:2px 0 0">橫軸：銷量占比；縱軸：每份邊際貢獻。虛線為平均基準。</p><div class="fig"><svg id="mFig" role="img" aria-label="菜單工程四象限散佈圖"></svg></div></div>
+</div>
+<aside class="res"><h3>每月損益兩平營業額</h3><div class="big" id="mBE">—</div><p class="note" id="mBEd" style="margin:6px 0 12px"></p><div id="mSum"></div><div class="row"><button data-copy="menu">複製分析結果</button></div><div class="msg" id="msg-menu"></div></aside></div>
+</section>
+
+<p class="note" style="margin-top:28px">資料只儲存在你目前使用的瀏覽器，換裝置不會同步；重要內容請用「複製」按鈕或 ⚙ 下載備份檔另存。本工具試算結果僅供教學與初步評估，實際決策請搭配現場調查與專業意見。</p>
+<footer class="foot" id="foot"></footer>
+</div></main>
+<div id="modal" role="dialog" aria-modal="true" aria-label="對話框"><div id="modalBox"></div></div>
+<noscript>這個工具需要開啟 JavaScript 才能使用。</noscript>
+
+<style>.fig{position:relative;min-height:340px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px;padding-top:12px}}</style>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const fm=v=>Math.round(v).toLocaleString('zh-TW');
+const KEY='startup-store-toolkit-v1';
+
+const PREP=[
+ ['6 個月前',[['p1','寫下開店概念：賣什麼、賣給誰、為什麼是你'],['p2','市場與競品調查（同商圈 3～5 家）'],['p3','估算開辦資金與 6 個月週轉金'],['p4','了解政府資源：青年創業及啟動金貸款、微型創業鳳凰貸款等'],['p5','擬定營業計畫書（貸款與自我檢核都用得到）']]],
+ ['3 個月前',[['p6','選定店面並完成選址評估（見工具②）'],['p7','查詢店面使用分區與建物用途是否可營業'],['p8','簽約前確認租約：租期、免租裝潢期、修繕責任'],['p9','辦理商業／公司登記與稅籍登記'],['p10','規劃裝潢、動線與設備清單並比價']]],
+ ['1 個月前',[['p11','餐飲業完成食品業者登錄（非登不可）'],['p12','確認消防設備與招牌設置相關規定'],['p13','招募與訓練員工、辦理勞健保'],['p14','確定菜單、定價與成本（見工具④）'],['p15','建立進貨廠商與備用供應商'],['p16','開通收款方式：發票／電子支付／POS']]],
+ ['開幕前一週',[['p17','試營運（邀親友試吃，記錄出餐時間）'],['p18','社群帳號、Google 商家資訊上線'],['p19','準備開幕活動與宣傳物'],['p20','盤點首批庫存與備品']]],
+ ['開幕後',[['p21','每日記錄營業額、來客數、客單價'],['p22','第一個月檢討菜單銷售排行'],['p23','撰寫年度 OGSM 計畫（見工具③）']]]
+];
+
+const DEF={
+ prep:{done:{},custom:[]},
+ site:{c:['A｜中正路三角窗','B｜市場旁巷口','C｜學區店面'],
+  crit:[['人流量（尖峰時段）',5,[5,4,3]],['目標客群吻合度',5,[3,4,5]],['店面能見度與招牌',4,[5,2,3]],['交通與停車',2,[3,2,4]],['競爭狀況（越少越高分）',3,[2,4,3]],['坪數格局與水電排煙',4,[4,3,4]],['法規可行性（分區、消防）',5,[5,4,5]]],
+  fin:[[60000,75,180,26],[42000,130,130,26],[55000,150,120,24]]},
+ ogsm:{o:'成為社區上班族與家庭最信任的平價早午餐店，第一年站穩腳步並累積回頭客。',
+  g:[['平均月營收達 45 萬元','2027/12'],['回頭客占比達 40%','2027/12'],['食材成本率控制在 35% 以下','2027/06']],
+  s:[['推出平日上班族快速套餐，10 分鐘內出餐','0','套餐每日銷售份數','每日 60 份','店長','每週'],['建立 LINE 官方帳號集點制度','1','集點會員人數','累計 1,500 人','老闆','每月'],['每月檢討菜單，淘汰瘦狗品項','2','月食材成本率','≤ 35%','老闆','每月']]},
+ rent:{rent:60000,ping:25,seats:30,turn:2.5,ticket:180,days:26,food:35,labor:110000,util:15000,other:15000,invest:1500000},
+ chk:{cur:[468000,2600,161000,128000,60000,42000],prev:[452000,2550,150000,125000,60000,40000]},
+ menu:{items:[['招牌牛肉麵',220,92,620],['紅燒排骨飯',150,58,480],['餛飩湯麵',110,32,700],['麻醬涼麵',90,24,350],['滷味拼盤',120,38,160],['酸辣湯',50,14,300]],
+  fix:{rent:55000,labor:120000,util:18000,other:15000,days:26}}
+};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.site)S=JSON.parse(JSON.stringify(DEF));
+for(const k in DEF)if(!S[k])S[k]=JSON.parse(JSON.stringify(DEF[k]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const CN=DEF.site.crit.map(r=>r[0]);
+const mk=(c)=>({case:c.id,prep:{done:Object.fromEntries(c.done.map(i=>['p'+i,true])),custom:[]},
+ site:{c:c.sites,crit:CN.map((nm,i)=>[nm,c.w[i],c.sc.map(x=>x[i])]),fin:c.fin},rent:c.rent,chk:c.chk,ogsm:c.ogsm,menu:{items:c.items,fix:c.fix}});
+const rng=(a,b,skip=[])=>Array.from({length:b-a+1},(_,i)=>a+i).filter(x=>!skip.includes(x));
+const CASES=[
+{id:'brunch',name:'社區早午餐店（籌備中，租金偏高）',info:'25 坪、30 座。教學重點：租金占營收超過 15%，經營評估亮「要小心」，用選址工具比較其他店面。',
+ done:rng(1,12),sites:DEF.site.c,w:DEF.site.crit.map(r=>r[1]),sc:[0,1,2].map(j=>DEF.site.crit.map(r=>r[2][j])),fin:DEF.site.fin,
+ rent:{rent:60000,ping:25,seats:30,turn:2.5,ticket:180,days:26,food:35,labor:110000,util:15000,other:15000,invest:1500000},
+ chk:{cur:[372000,2070,128000,112000,60000,30000],prev:[358000,2000,123000,110000,60000,30000]},ogsm:DEF.ogsm,
+ items:[['經典班尼迪克蛋',220,78,380],['總匯三明治',150,48,520],['鬆餅套餐',180,52,300],['蔬食沙拉碗',190,70,160],['美式咖啡',70,12,680],['鮮榨果汁',90,35,150]],
+ fix:{rent:60000,labor:110000,util:15000,other:15000,days:26}},
+{id:'cafe',name:'巷弄咖啡館（已開幕，人事偏重）',info:'18 坪、20 座。教學重點：毛利高但來客少，人事與租金吃掉利潤，OGSM 以降人事、拉外帶為主軸。',
+ done:rng(1,21),sites:['A｜大學旁巷弄','B｜文創園區周邊','C｜住宅區一樓'],w:[3,5,3,2,4,4,5],sc:[[4,5,3,2,2,3,4],[5,4,5,3,3,4,5],[2,3,2,4,5,4,5]],
+ fin:[[32000,45,200,26],[38000,40,230,26],[28000,30,190,26]],
+ rent:{rent:38000,ping:18,seats:20,turn:2,ticket:230,days:26,food:30,labor:90000,util:12000,other:12000,invest:1200000},
+ chk:{cur:[245000,1060,74000,92000,38000,26000],prev:[238000,1040,70000,90000,38000,25000]},
+ ogsm:{o:'成為大學生與自由工作者願意久坐、也願意回訪的巷弄咖啡館，第一年把人事與租金壓力降下來。',g:[['平均月營收達 30 萬元','2027/12'],['人事成本率降至 30% 以下','2027/06'],['外帶與甜點占營收 35%','2027/12']],
+  s:[['平日下午推出讀書方案（飲品＋甜點組合）','0','讀書方案售出組數','每月 600 組','店長','每週'],['離峰改一人班，尖峰再加兼職','1','月人事成本率','≤ 30%','老闆','每月'],['開發外帶咖啡豆與節慶禮盒','2','外帶與甜點營收占比','≥ 35%','老闆','每月']]},
+ items:[['手沖單品咖啡',220,45,320],['拿鐵',160,32,420],['自製司康',90,28,260],['季節甜點',150,50,180],['早午餐盤',320,120,140],['冰滴咖啡',200,40,80]],
+ fix:{rent:38000,labor:90000,util:12000,other:12000,days:26}},
+{id:'noodle',name:'平價麵食館（穩定獲利，準備擴店）',info:'20 坪、28 座。教學重點：高翻桌率撐起營收，各項燈號大多綠燈，示範健康的店長什麼樣子。',
+ done:rng(1,22),sites:['A｜傳統市場口','B｜工業區路邊','C｜夜市旁'],w:[5,4,4,3,3,4,5],sc:[[5,4,4,2,3,3,5],[4,5,3,4,4,4,5],[5,3,5,2,2,3,4]],
+ fin:[[45000,110,140,26],[42000,98,150,26],[60000,130,130,30]],
+ rent:{rent:42000,ping:20,seats:28,turn:3.5,ticket:150,days:26,food:38,labor:85000,util:18000,other:12000,invest:1200000},
+ chk:{cur:[395000,2620,146000,86000,42000,30000],prev:[372000,2500,140000,85000,42000,29000]},
+ ogsm:{o:'做附近上班族與家庭的日常餐桌，穩定經營並準備開第二家分店。',g:[['月營收穩定在 40 萬元以上','2027/12'],['食材成本率降至 35%','2027/06'],['外送訂單占營收 20%','2027/12']],
+  s:[['午餐尖峰固定 6 分鐘內出餐','0','午餐尖峰翻桌率','≥ 3.5 輪','店長','每週'],['集中備料、每週盤點控管損耗','1','月食材成本率','≤ 35%','老闆','每月'],['上架外送平台並設計外送專屬套餐','2','外送營收占比','≥ 20%','老闆','每月']]},
+ items:[['招牌牛肉麵',200,85,700],['炸醬麵',110,32,650],['餛飩湯麵',100,30,520],['滷肉飯',50,15,800],['燙青菜',50,12,450],['滷味小菜',40,10,600]],
+ fix:{rent:42000,labor:85000,util:18000,other:12000,days:26}},
+{id:'bento',name:'學區便當店（虧損中，需要止血）',info:'15 坪、12 座（翻桌率含外帶）。教學重點：籌備時跳過財務估算與租約確認，開店後租金與食材雙高，健檢多項紅燈。',
+ done:rng(1,20,[3,8]),sites:['A｜學校正對面','B｜辦公大樓地下街','C｜住宅區巷口'],w:[5,5,3,3,3,3,5],sc:[[5,5,4,2,2,3,5],[4,4,2,1,4,4,4],[2,3,3,4,4,4,5]],
+ fin:[[45000,72,110,26],[38000,85,120,22],[22000,45,100,26]],
+ rent:{rent:45000,ping:15,seats:12,turn:6,ticket:110,days:26,food:42,labor:80000,util:10000,other:8000,invest:900000},
+ chk:{cur:[198000,1800,88000,82000,45000,20000],prev:[215000,1950,90000,82000,45000,20000]},
+ ogsm:{o:'先止血轉虧為盈，再成為學區家長信任的健康便當店。',g:[['3 個月內每月不再虧損','2027/03'],['食材成本率降至 38%','2027/03'],['團體訂單每月 300 份','2027/06']],
+  s:[['與房東協商降租，或以延長租期換取降價','0','租金占營收比','≤ 15%','老闆','每月'],['菜色精簡為 4 款、統一配菜降低損耗','1','月食材成本率','≤ 38%','老闆','每月'],['主動接洽學校社團與補習班團訂','2','團訂份數','每月 300 份','老闆','每週']]},
+ items:[['雞腿便當',120,58,900],['排骨便當',110,50,700],['素食便當',95,38,180],['魚排便當',130,68,220],['例湯加購',25,6,400]],
+ fix:{rent:45000,labor:80000,util:10000,other:8000,days:26}},
+{id:'blank',name:'空白範本（自己從頭填）',info:'所有欄位清空，適合學員課堂實作自己的店。',done:[],sites:['店面 A','店面 B','店面 C'],w:[3,3,3,3,3,3,3],sc:[[3,3,3,3,3,3,3],[3,3,3,3,3,3,3],[3,3,3,3,3,3,3]],
+ fin:[[0,0,0,26],[0,0,0,26],[0,0,0,26]],rent:{rent:0,ping:0,seats:0,turn:0,ticket:0,days:26,food:35,labor:0,util:0,other:0,invest:0},
+ chk:{cur:[0,0,0,0,0,0],prev:[0,0,0,0,0,0]},ogsm:{o:'',g:[['','']],s:[['','0','','','','每週']]},items:[['',0,0,0]],fix:{rent:0,labor:0,util:0,other:0,days:26}}];
+
+
+/* tabs */
+const show=()=>{const t=['prep','site','rent','menu','check','ogsm'].includes(location.hash.slice(1))?location.hash.slice(1):'prep';
+ document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+ document.querySelectorAll('.tabs a').forEach(a=>a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(t==='menu')drawFig();};
+window.addEventListener('hashchange',show);
+
+/* ① prep */
+const allPrep=()=>PREP.map(([ph,it],i)=>[ph,i===2?it.concat(S.prep.custom.map((t,j)=>['c'+j,t,1])):it]);
+function rPrep(){
+ $('prepList').innerHTML=allPrep().map(([ph,it])=>`<div class="box"><h3 style="margin-bottom:6px">${ph}</h3>${it.map(([id,t,c])=>`<label style="display:flex;gap:10px;align-items:center;font-size:16px;color:var(--ink);min-height:44px;margin:0;cursor:pointer"><input type="checkbox" data-ck="${id}" ${S.prep.done[id]?'checked':''} style="width:22px;height:22px;min-height:0;flex:none"><span style="${S.prep.done[id]?'text-decoration:line-through;color:var(--mut)':''}">${esc(t)}</span>${c?`<button class="del" data-cdel="${id.slice(1)}" aria-label="刪除">✕</button>`:''}</label>`).join('')}</div>`).join('');
+ rPrepRes();}
+function rPrepRes(){
+ const ph=allPrep();let tot=0,d=0;
+ $('prepPhase').innerHTML=ph.map(([p,it])=>{const k=it.filter(x=>S.prep.done[x[0]]).length;tot+=it.length;d+=k;return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${p}</span><span class="num">${k}/${it.length}</span></div><div class="bar"><i style="width:${it.length?k/it.length*100:0}%;background:${k===it.length?'var(--ok)':'var(--blue)'}"></i></div></div>`}).join('');
+ const pc=tot?Math.round(d/tot*100):0;$('prepPct').textContent=pc+'%';$('prepBar').style.width=pc+'%';}
+$('prepList').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;S.prep.done[id]=e.target.checked;save();rPrep()});
+$('prepList').addEventListener('click',e=>{const j=e.target.dataset.cdel;if(j==null)return;e.preventDefault();S.prep.custom.splice(+j,1);const nd={};Object.keys(S.prep.done).forEach(k=>{if(!k.startsWith('c'))nd[k]=S.prep.done[k]});S.prep.done=nd;save();rPrep()});
+$('prepAdd').onclick=()=>{const v=$('prepNew').value.trim();if(!v)return;S.prep.custom.push(v);$('prepNew').value='';save();rPrep()};
+$('prepReset').onclick=()=>{S.prep.done={};save();rPrep()};
+
+/* ② site */
+function rSite(){
+ const c=S.site.c;
+ $('siteNames').innerHTML=c.map((x,i)=>`<div><label>店面 ${i+1}</label><div style="display:flex;gap:6px"><input data-p="site.c.${i}" value="${esc(x)}">${c.length>2?`<button class="del" data-sdel="${i}" aria-label="移除">✕</button>`:''}</div></div>`).join('')+(c.length<4?`<div><label>&nbsp;</label><button id="siteAddC" style="width:100%">＋新增候選店面</button></div>`:'');
+ $('siteTbl').innerHTML=`<thead><tr><th>評估項目</th><th class="num">權重</th>${c.map(x=>`<th class="num">${esc(x.split('｜')[0])}</th>`).join('')}</tr></thead><tbody>${S.site.crit.map((r,i)=>`<tr><td style="min-width:150px">${esc(r[0])}</td><td><input type="number" min="1" max="5" data-p="site.crit.${i}.1" value="${r[1]}" style="width:64px"></td>${c.map((_,j)=>`<td><select data-p="site.crit.${i}.2.${j}" style="width:64px">${[1,2,3,4,5].map(v=>`<option ${r[2][j]==v?'selected':''}>${v}</option>`).join('')}</select></td>`).join('')}</tr>`).join('')}</tbody>`;
+ const L=['月租金（元）','預估每日來客','預估客單價','每月營業天數'];
+ $('siteFin').innerHTML=`<thead><tr><th>項目</th>${c.map(x=>`<th class="num">${esc(x.split('｜')[0])}</th>`).join('')}</tr></thead><tbody>${L.map((l,k)=>`<tr><td style="min-width:120px">${l}</td>${c.map((_,j)=>`<td><input type="number" inputmode="decimal" data-p="site.fin.${j}.${k}" value="${S.site.fin[j][k]}" style="width:110px"></td>`).join('')}</tr>`).join('')}</tbody>`;
+ rSiteRes();}
+function siteCalc(){const W=S.site.crit.reduce((a,r)=>a+n(r[1]),0)*5||1;
+ return S.site.c.map((name,j)=>{const sc=S.site.crit.reduce((a,r)=>a+n(r[1])*n(r[2][j]),0)/W*100;const f=S.site.fin[j];const rev=n(f[1])*n(f[2])*n(f[3]);return {name,sc,rev,rent:n(f[0]),ratio:rev?n(f[0])/rev*100:0}}).sort((a,b)=>b.sc-a.sc)}
+function rSiteRes(){
+ $('siteRank').innerHTML=siteCalc().map((r,i)=>`<div class="box" style="background:var(--bg)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${i+1}. ${esc(r.name)}</b><span class="num" style="font-size:26px;font-weight:900;color:${i?'var(--blue)':'var(--red)'}">${r.sc.toFixed(0)}</span></div><div class="bar" style="margin:6px 0"><i style="width:${r.sc}%;background:${i?'var(--blue)':'var(--red)'}"></i></div><div class="note">預估月營收 ${fm(r.rev)} 元｜租金占比 <b>${r.ratio.toFixed(1)}%</b></div>${r.ratio>15?'<p class="warn">租金占比偏高，營收若不如預期壓力會很大</p>':r.ratio>10?'<p class="note" style="margin:4px 0">租金占比尚可，留意淡季營收</p>':r.rev?'<p class="good">租金負擔健康</p>':''}</div>`).join('');}
+$('p-site').addEventListener('click',e=>{if(e.target.id==='siteAddC'){S.site.c.push('新店面');S.site.crit.forEach(r=>r[2].push(3));S.site.fin.push([50000,120,120,26]);save();rSite()}const d=e.target.dataset.sdel;if(d!=null){S.site.c.splice(+d,1);S.site.crit.forEach(r=>r[2].splice(+d,1));S.site.fin.splice(+d,1);save();rSite()}});
+
+/* ③ OGSM */
+function rOgsm(){
+ $('oText').value=S.ogsm.o;
+ $('gList').innerHTML=S.ogsm.g.map((g,i)=>`<div style="display:grid;grid-template-columns:auto minmax(0,1fr) 120px 44px;gap:6px;align-items:center;margin-top:6px"><b style="color:var(--red)">G${i+1}</b><input data-p="ogsm.g.${i}.0" value="${esc(g[0])}" placeholder="例如：月營收達 45 萬元" aria-label="目標"><input data-p="ogsm.g.${i}.1" value="${esc(g[1])}" placeholder="期限" aria-label="期限"><button class="del" data-gdel="${i}" aria-label="刪除">✕</button></div>`).join('');
+ $('sList').innerHTML=S.ogsm.s.map((s,i)=>`<div class="box" style="background:var(--card)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:var(--blue)">S${i+1}</b><button class="del" data-sdel2="${i}" aria-label="刪除">✕</button></div><label>策略：要怎麼做？</label><input data-p="ogsm.s.${i}.0" value="${esc(s[0])}"><div class="f2" style="margin-top:8px"><div><label>支撐哪個目標</label><select data-p="ogsm.s.${i}.1">${S.ogsm.g.map((g,k)=>`<option value="${k}" ${s[1]==k?'selected':''}>G${k+1}</option>`).join('')}</select></div><div><label>M｜衡量指標</label><input data-p="ogsm.s.${i}.2" value="${esc(s[2])}"></div><div><label>指標目標值</label><input data-p="ogsm.s.${i}.3" value="${esc(s[3])}"></div><div><label>負責人</label><input data-p="ogsm.s.${i}.4" value="${esc(s[4])}"></div><div><label>檢核頻率</label><select data-p="ogsm.s.${i}.5">${['每日','每週','每月','每季'].map(f=>`<option ${s[5]===f?'selected':''}>${f}</option>`).join('')}</select></div></div></div>`).join('');
+ rOgsmRes();}
+function rOgsmRes(){
+ const o=S.ogsm,w=[];
+ if(!o.o.trim())w.push('還沒寫目的（O）');
+ o.g.forEach((g,i)=>{if(!/\d/.test(g[0]))w.push(`G${i+1} 沒有數字，難以判斷是否達成`);if(!g[1].trim())w.push(`G${i+1} 缺少期限`)});
+ o.g.forEach((_,i)=>{if(!o.s.some(s=>s[1]==i))w.push(`G${i+1} 沒有任何策略支撐`)});
+ o.s.forEach((s,i)=>{if(!s[2].trim())w.push(`S${i+1} 沒有衡量指標（M）`);if(!s[4].trim())w.push(`S${i+1} 沒有負責人`)});
+ $('ogsmCheck').innerHTML=w.length?w.map(x=>`<p class="warn">• ${esc(x)}</p>`).join(''):'<p class="good">結構完整：每個目標都有策略與追蹤指標</p>';
+ $('ogsmView').innerHTML=`<table class="stack"><thead><tr><th>目標</th><th>策略</th><th>衡量</th></tr></thead><tbody>${o.g.map((g,i)=>{const ss=o.s.filter(s=>s[1]==i);return `<tr><td><b>G${i+1}</b> ${esc(g[0])}<div class="note">${esc(g[1])}</div></td><td>${ss.map(s=>esc(s[0])).join('<br>')||'—'}</td><td>${ss.map(s=>esc(`${s[2]}：${s[3]}（${s[5]}）`)).join('<br>')||'—'}</td></tr>`}).join('')}</tbody></table>`;}
+$('gAdd').onclick=()=>{S.ogsm.g.push(['','']);save();rOgsm()};
+$('sAdd').onclick=()=>{S.ogsm.s.push(['','0','','','','每週']);save();rOgsm()};
+$('p-ogsm').addEventListener('click',e=>{const g=e.target.dataset.gdel,s=e.target.dataset.sdel2;
+ if(g!=null){S.ogsm.g.splice(+g,1);S.ogsm.s.forEach(x=>{if(+x[1]===+g)x[1]='0';else if(+x[1]>+g)x[1]=String(x[1]-1)});save();rOgsm()}
+ if(s!=null){S.ogsm.s.splice(+s,1);save();rOgsm()}});
+
+/* ④ menu */
+function rMenu(){
+ $('mTbl').innerHTML=`<thead><tr><th>菜色</th><th class="num">售價</th><th class="num">食材成本</th><th class="num">月銷量</th><th></th></tr></thead><tbody>${S.menu.items.map((m,i)=>`<tr><td><input data-p="menu.items.${i}.0" value="${esc(m[0])}" style="min-width:120px" aria-label="菜色名稱"></td>${[1,2,3].map(k=>`<td><input type="number" inputmode="decimal" data-p="menu.items.${i}.${k}" value="${m[k]}" style="width:92px"></td>`).join('')}<td><button class="del" data-mdel="${i}" aria-label="刪除">✕</button></td></tr>`).join('')}</tbody>`;
+ const F=[['rent','房租'],['labor','人事（含老闆薪資）'],['util','水電瓦斯'],['other','其他（行銷、耗材、攤提）'],['days','每月營業天數']];
+ $('mFix').innerHTML=F.map(([k,l])=>`<div><label>${l}</label><input type="number" inputmode="decimal" data-p="menu.fix.${k}" value="${S.menu.fix[k]}"></div>`).join('');
+ rMenuRes();}
+function menuCalc(){
+ const it=S.menu.items.map(m=>({n:m[0],p:n(m[1]),c:n(m[2]),q:n(m[3])})).map(x=>({...x,cm:x.p-x.c,fc:x.p?x.c/x.p*100:0}));
+ const Q=it.reduce((a,x)=>a+x.q,0)||1,rev=it.reduce((a,x)=>a+x.p*x.q,0),tcm=it.reduce((a,x)=>a+x.cm*x.q,0);
+ const f=S.menu.fix,fix=n(f.rent)+n(f.labor)+n(f.util)+n(f.other);
+ const avgCM=tcm/Q,popT=0.7/(it.length||1);
+ it.forEach(x=>{x.sh=x.q/Q;const hp=x.sh>=popT,hm=x.cm>=avgCM;x.k=hp&&hm?'明星':hp?'耕馬':hm?'謎題':'瘦狗'});
+ return {it,rev,tcm,fix,ratio:rev?tcm/rev:0,be:rev&&tcm>0?fix/(tcm/rev):0,profit:tcm-fix,avgCM,popT,days:n(f.days)||26};}
+const KC={'明星':'var(--red)','耕馬':'var(--blue)','謎題':'var(--gold)','瘦狗':'var(--mut)'};
+const KA={'明星':'維持品質、放菜單最顯眼位置','耕馬':'試著微調售價或份量、降低成本','謎題':'加強推薦、改名或做套餐搭售','瘦狗':'考慮下架或重新設計'};
+function rMenuRes(){
+ const r=menuCalc();
+ $('mBE').textContent=r.be?fm(r.be)+' 元':'無法計算';
+ $('mBEd').textContent=r.be?`約每天 ${fm(r.be/r.days)} 元（以每月 ${r.days} 天計）`:'請確認售價高於食材成本';
+ const fc=r.rev?(1-r.ratio)*100:0;
+ $('mSum').innerHTML=`<table><tbody><tr><td>目前月營收</td><td class="num">${fm(r.rev)}</td></tr><tr><td>總邊際貢獻</td><td class="num">${fm(r.tcm)}</td></tr><tr><td>固定成本合計</td><td class="num">${fm(r.fix)}</td></tr><tr><td><b>每月預估損益</b></td><td class="num" style="font-weight:900;color:${r.profit>=0?'var(--ok)':'var(--red)'}">${r.profit>=0?'+':''}${fm(r.profit)}</td></tr><tr><td>整體食材成本率</td><td class="num">${fc.toFixed(1)}%</td></tr></tbody></table>
+ ${fc>40?'<p class="warn">食材成本率偏高，一般餐飲建議控制在約 30%～40%</p>':''}
+ <h3 style="margin:16px 0 6px">每道菜的角色</h3><table class="stack"><thead><tr><th>菜色</th><th>每份賺</th><th>成本率</th><th>分類</th></tr></thead><tbody>${r.it.map(x=>`<tr><td>${esc(x.n)}</td><td class="num">${fm(x.cm)}</td><td class="num">${x.fc.toFixed(0)}%</td><td><b style="color:${KC[x.k]}">${x.k}</b><div class="note">${KA[x.k]}</div></td></tr>`).join('')}</tbody></table>`;
+ drawFig();}
+const svg=$('mFig');
+function drawFig(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const r=menuCalc(),sm=W<520;
+ const pad={l:sm?40:56,r:16,t:16,b:36},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+ const mx=Math.max(r.popT*2,...r.it.map(x=>x.sh))*1.1||1,my=Math.max(r.avgCM*2,...r.it.map(x=>x.cm))*1.1||1;
+ const X=v=>pad.l+v/mx*iw,Y=v=>pad.t+ih-Math.max(v,0)/my*ih;
+ const q=(x,y,t)=>`<text x="${x}" y="${y}" font-size="13" fill="currentColor" opacity=".45">${t}</text>`;
+ svg.innerHTML=`<g style="color:var(--ink)"><line x1="${pad.l}" y1="${pad.t+ih}" x2="${W-pad.r}" y2="${pad.t+ih}" stroke="var(--line)"/><line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+ih}" stroke="var(--line)"/>
+ <line x1="${X(r.popT)}" y1="${pad.t}" x2="${X(r.popT)}" y2="${pad.t+ih}" stroke="var(--mut)" stroke-dasharray="4 4"/><line x1="${pad.l}" y1="${Y(r.avgCM)}" x2="${W-pad.r}" y2="${Y(r.avgCM)}" stroke="var(--mut)" stroke-dasharray="4 4"/>
+ ${q(W-pad.r-40,pad.t+14,'明星')}${q(pad.l+6,pad.t+14,'謎題')}${q(W-pad.r-40,pad.t+ih-8,'耕馬')}${q(pad.l+6,pad.t+ih-8,'瘦狗')}
+ <text x="${pad.l+iw/2}" y="${H-8}" font-size="13" text-anchor="middle" fill="var(--mut)">銷量占比 →</text><text x="12" y="${pad.t+ih/2}" font-size="13" fill="var(--mut)" transform="rotate(-90 12 ${pad.t+ih/2})" text-anchor="middle">每份邊際貢獻 →</text>
+ ${r.it.map(x=>{const cx=X(x.sh),cy=Y(x.cm),right=cx>pad.l+iw*.7;return `<circle cx="${cx}" cy="${cy}" r="8" fill="${KC[x.k]}" stroke="var(--bg)" stroke-width="2"/><text x="${right?cx-12:cx+12}" y="${cy+4}" font-size="13" text-anchor="${right?'end':'start'}" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(sm?x.n.slice(0,4):x.n)}</text>`}).join('')}</g>`;}
+const ro=new ResizeObserver(drawFig);ro.observe(svg);
+$('mAdd').onclick=()=>{S.menu.items.push(['新菜色',100,35,100]);save();rMenu()};
+$('mTbl').addEventListener('click',e=>{const d=e.target.dataset.mdel;if(d!=null){S.menu.items.splice(+d,1);save();rMenu()}});
+
+/* ③ rent */
+const RF1=[['rent','月租金（元）'],['ping','坪數'],['seats','座位數'],['turn','每日翻桌率（輪）'],['ticket','客單價（元）'],['days','每月營業天數']];
+const RF2=[['food','食材成本率（%）'],['labor','人事費（元／月）'],['util','水電瓦斯（元／月）'],['other','其他雜支（元／月）'],['invest','開辦投入（裝潢設備押金）']];
+function rRent(){const f=a=>a.map(([k,l])=>`<div><label>${l}</label><input type="number" inputmode="decimal" data-p="rent.${k}" value="${S.rent[k]}"></div>`).join('');$('rIn1').innerHTML=f(RF1);$('rIn2').innerHTML=f(RF2);rRentRes()}
+function rentCalc(m=1){const r=S.rent,dc=n(r.seats)*n(r.turn)*m,rev=dc*n(r.ticket)*n(r.days),fr=n(r.food)/100,fix=n(r.rent)+n(r.labor)+n(r.util)+n(r.other),profit=rev*(1-fr)-fix,unit=n(r.ticket)*(1-fr);
+ return {dc,rev,fix,profit,ratio:rev?n(r.rent)/rev*100:0,beDay:unit>0&&n(r.days)?fix/unit/n(r.days):0,pay:profit>0?n(r.invest)/profit:0,maxRent:rev*0.15,perPing:n(r.ping)?n(r.rent)/n(r.ping):0}}
+function rRentRes(){const c=rentCalc(),cons=rentCalc(.7);if(!c.rev){$('rVerdict').textContent='待輸入';$('rVerdict').style.color='var(--mut)';$('rWhy').textContent='請先填座位數、翻桌率與客單價。';$('rSum').innerHTML='';$('rScen').innerHTML='';return}
+ const v=c.profit>0&&c.ratio<=15&&cons.profit>0?['租得起','var(--ok)','一般情境有獲利、租金占比合理，連保守情境也不虧。']:c.profit>0?['要小心','var(--gold)',c.ratio>15?'雖然有獲利，但租金占比超過 15%，生意一淡就吃緊。':'一般情境有獲利，但保守情境（來客少三成）會虧損。']:['租不起','var(--red)','以目前假設，每月扣完成本是虧的，建議談低租金或換店面。'];
+ $('rVerdict').textContent=v[0];$('rVerdict').style.color=v[1];$('rWhy').textContent=v[2];
+ $('rSum').innerHTML=`<table><tbody><tr><td>每日來客</td><td class="num">${fm(c.dc)} 人</td></tr><tr><td>預估月營收</td><td class="num">${fm(c.rev)}</td></tr><tr><td>每月預估損益</td><td class="num" style="font-weight:900;color:${c.profit>=0?'var(--ok)':'var(--red)'}">${c.profit>=0?'+':''}${fm(c.profit)}</td></tr><tr><td>租金占營收</td><td class="num">${c.ratio.toFixed(1)}%</td></tr><tr><td>每坪租金</td><td class="num">${fm(c.perPing)}</td></tr><tr><td>損益兩平每日來客</td><td class="num">${fm(c.beDay)} 人</td></tr><tr><td>建議租金上限（營收 15%）</td><td class="num">${fm(c.maxRent)}</td></tr><tr><td>回本期</td><td class="num">${c.pay?c.pay.toFixed(1)+' 個月':'無法回本'}</td></tr></tbody></table>`;
+ $('rScen').innerHTML=`<thead><tr><th>情境</th><th class="num">每日來客</th><th class="num">月營收</th><th class="num">月損益</th><th class="num">回本期</th></tr></thead><tbody>${[['保守（來客 −30%）',.7],['一般',1],['樂觀（來客 +20%）',1.2]].map(([l,m])=>{const x=rentCalc(m);return `<tr><td>${l}</td><td class="num">${fm(x.dc)}</td><td class="num">${fm(x.rev)}</td><td class="num" style="color:${x.profit>=0?'var(--ok)':'var(--red)'}">${fm(x.profit)}</td><td class="num">${x.pay?x.pay.toFixed(1)+' 月':'—'}</td></tr>`}).join('')}</tbody>`;}
+
+/* ⑤ check */
+const CL=['營業額','來客數','食材成本','人事成本','租金','其他費用'];
+function rChk(){$('cTbl').innerHTML=`<thead><tr><th>項目</th><th class="num">本月</th><th class="num">上月</th></tr></thead><tbody>${CL.map((l,i)=>`<tr><td>${l}</td><td><input type="number" inputmode="decimal" data-p="chk.cur.${i}" value="${S.chk.cur[i]}" style="width:130px"></td><td><input type="number" inputmode="decimal" data-p="chk.prev.${i}" value="${S.chk.prev[i]}" style="width:130px"></td></tr>`).join('')}</tbody>`;rChkRes()}
+function chkCalc(){const m=a=>{const[rv,cu,fd,lb,rt,ot]=a.map(n);const p=x=>rv?x/rv*100:0;return {rv,cu,tk:cu?rv/cu:0,fd:p(fd),lb:p(lb),rt:p(rt),pr:p(fd+lb),np:p(rv-fd-lb-rt-ot)}};
+ const c=m(S.chk.cur),p=m(S.chk.prev),g=(v,a,b,low=true)=>low?(v<=a?2:v<=b?1:0):(v>=a?2:v>=b?1:0),chg=(a,b)=>b?(a-b)/b*100:0;
+ const L=[['營業額月增減',chg(c.rv,p.rv),'%',g(chg(c.rv,p.rv),0,-10,false),'≥0% 綠／−10% 內黃','營收下滑超過一成，檢查來客與客單價哪個掉'],
+ ['來客數月增減',chg(c.cu,p.cu),'%',g(chg(c.cu,p.cu),0,-10,false),'≥0% 綠／−10% 內黃','來客明顯減少，回顧行銷曝光、評論與競爭店'],
+ ['客單價',c.tk,'元',g(chg(c.tk,p.tk),0,-5,false),'較上月持平或成長為綠','客單價下降，試著做套餐或加購推薦'],
+ ['食材成本率',c.fd,'%',g(c.fd,35,40),'≤35% 綠／≤40% 黃','食材成本偏高，檢查損耗、份量與進貨價'],
+ ['人事成本率',c.lb,'%',g(c.lb,30,35),'≤30% 綠／≤35% 黃','人事占比偏高，檢視排班與離峰人力'],
+ ['主要成本率（食材＋人事）',c.pr,'%',g(c.pr,60,65),'≤60% 綠／≤65% 黃','主要成本超標，這是獲利最大的漏洞'],
+ ['租金占比',c.rt,'%',g(c.rt,10,15),'≤10% 綠／≤15% 黃','租金壓力大，需要拉高營收或重談租約'],
+ ['淨利率',c.np,'%',g(c.np,10,0,false),'≥10% 綠／≥0% 黃','本月虧損或利潤偏薄，優先處理紅燈中金額最大的一項']];
+ return {L,score:Math.round(L.reduce((a,x)=>a+x[3],0)/(L.length*2)*100)}}
+const LC=['var(--red)','var(--gold)','var(--ok)'],LT=['紅燈','黃燈','綠燈'];
+function rChkRes(){const r=chkCalc();if(!n(S.chk.cur[0])||!n(S.chk.prev[0])){$('cScore').textContent='待輸入';$('cScore').style.color='var(--mut)';$('cBar').style.width='0';$('cLights').innerHTML='<p class="note">請填入本月與上月的營業額等數字。</p>';$('cAdvice').innerHTML='';return}
+ $('cLights').innerHTML=r.L.map(x=>`<div style="display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><i style="width:16px;height:16px;border-radius:50%;background:${LC[x[3]]}" aria-label="${LT[x[3]]}"></i><div>${x[0]}<div class="note">${x[4]}</div></div><b class="num">${x[2]==='元'?fm(x[1]):(x[1]>0&&x[0].includes('增減')?'+':'')+x[1].toFixed(1)}${x[2]}</b></div>`).join('');
+ $('cScore').textContent=r.score+' 分';$('cScore').style.color=r.score>=75?'var(--ok)':r.score>=50?'var(--gold)':'var(--red)';$('cBar').style.width=r.score+'%';
+ const bad=r.L.filter(x=>x[3]<2).sort((a,b)=>a[3]-b[3]);
+ $('cAdvice').innerHTML=bad.length?'<h3 style="margin-bottom:4px">下個月優先處理</h3>'+bad.slice(0,4).map(x=>`<p class="${x[3]?'note':'warn'}" style="margin:6px 0">• ${x[0]}：${x[5]}</p>`).join(''):'<p class="good">所有指標都在綠燈範圍，維持目前做法並持續記錄。</p>';}
+
+/* generic input binding */
+const setP=(p,v)=>{const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v};
+document.addEventListener('input',e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;
+ const v=e.target.type==='number'||p.startsWith('site.crit')?n(e.target.value):e.target.value;setP(p,v);save();
+ const s=p.split('.')[0];if(s==='site')rSiteRes();if(s==='ogsm'){if(e.target.tagName==='SELECT')rOgsm();else rOgsmRes()}if(s==='menu')rMenuRes();if(s==='rent')rRentRes();if(s==='chk')rChkRes();});
+
+/* copy */
+function md(t){
+ if(t==='prep')return '# 開店前置清單（未完成）\n'+allPrep().map(([p,it])=>`\n## ${p}\n`+it.filter(x=>!S.prep.done[x[0]]).map(x=>`- [ ] ${x[1]}`).join('\n')).join('\n');
+ if(t==='site')return '# 開店選址評估結果\n\n| 排名 | 店面 | 加權分數 | 預估月營收 | 租金占比 |\n|---|---|---|---|---|\n'+siteCalc().map((r,i)=>`| ${i+1} | ${r.name} | ${r.sc.toFixed(0)} | ${fm(r.rev)} | ${r.ratio.toFixed(1)}% |`).join('\n');
+ if(t==='ogsm'){const o=S.ogsm;return `# OGSM 年度策略規劃\n\n## O 目的\n${o.o}\n\n## G 目標\n`+o.g.map((g,i)=>`- G${i+1}：${g[0]}（期限 ${g[1]}）`).join('\n')+'\n\n## S 策略 × M 衡量\n\n| 策略 | 對應目標 | 衡量指標 | 目標值 | 負責人 | 頻率 |\n|---|---|---|---|---|---|\n'+o.s.map(s=>`| ${s[0]} | G${+s[1]+1} | ${s[2]} | ${s[3]} | ${s[4]} | ${s[5]} |`).join('\n')}
+ if(t==='rent'){const c=rentCalc(),r=S.rent;return `# 餐飲店經營評估試算\n\n- 判斷：${$('rVerdict').textContent}（${$('rWhy').textContent}）\n- 月租金 ${fm(r.rent)}／${r.ping} 坪／${r.seats} 座／翻桌率 ${r.turn}／客單價 ${r.ticket}\n- 預估月營收：${fm(c.rev)} 元\n- 每月預估損益：${fm(c.profit)} 元\n- 租金占營收：${c.ratio.toFixed(1)}%\n- 損益兩平每日來客：${fm(c.beDay)} 人\n- 建議租金上限：${fm(c.maxRent)} 元\n- 回本期：${c.pay?c.pay.toFixed(1)+' 個月':'無法回本'}`}
+ if(t==='check'){const r=chkCalc();return `# 月度健檢報告\n\n健康分數：${r.score} 分\n\n| 指標 | 數值 | 燈號 |\n|---|---|---|\n`+r.L.map(x=>`| ${x[0]} | ${x[2]==='元'?fm(x[1]):x[1].toFixed(1)}${x[2]} | ${LT[x[3]]} |`).join('\n')}
+ const r=menuCalc();return `# 菜單收支平衡分析\n\n- 每月損益兩平營業額：${fm(r.be)} 元（約每天 ${fm(r.be/r.days)} 元）\n- 目前月營收：${fm(r.rev)} 元\n- 固定成本：${fm(r.fix)} 元\n- 每月預估損益：${fm(r.profit)} 元\n\n| 菜色 | 售價 | 每份邊際貢獻 | 成本率 | 月銷量 | 分類 |\n|---|---|---|---|---|---|\n`+r.it.map(x=>`| ${x.n} | ${x.p} | ${fm(x.cm)} | ${x.fc.toFixed(0)}% | ${x.q} | ${x.k} |`).join('\n');}
+document.addEventListener('click',async e=>{const t=e.target.dataset&&e.target.dataset.copy;if(!t)return;const m=$('msg-'+t);
+ try{await navigator.clipboard.writeText(md(t));m.textContent='已複製，可直接貼到 Obsidian 或 Word'}catch(err){m.textContent='瀏覽器不允許自動複製，請在下方框內手動全選複製';m.insertAdjacentHTML('afterend',`<textarea rows="8" style="margin-top:6px">${esc(md(t))}</textarea>`)}});
+
+const sel=$('caseSel'),info=()=>{const c=CASES.find(x=>x.id===sel.value);$('caseInfo').textContent=c?c.info:''};
+sel.innerHTML=CASES.map(c=>`<option value="${c.id}" ${S.case===c.id?'selected':''}>${esc(c.name)}</option>`).join('');info();sel.onchange=info;
+let armed=0;$('caseGo').onclick=()=>{const b=$('caseGo');if(!armed){armed=1;b.textContent='再按一次確認（會覆蓋目前資料）';setTimeout(()=>{armed=0;b.textContent='套用範例'},4000);return}
+ armed=0;b.textContent='套用範例';S=JSON.parse(JSON.stringify(mk(CASES.find(x=>x.id===sel.value))));save();rPrep();rSite();rRent();rMenu();rChk();rOgsm();$('caseInfo').textContent='已套用：'+CASES.find(x=>x.id===sel.value).info};
+rPrep();rSite();rRent();rMenu();rChk();rOgsm();show();
+
+/* ===== 標準五件套：跑馬燈、⚙ 常用設定（含關於本工具）、首訪警語、操作手冊／創作者、加入主畫面＋訪客計數 ===== */
+const PFX='sst.',lg=k=>{try{return localStorage.getItem(PFX+k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(PFX+k,v)}catch(e){}};
+const COUNTER='https://visitor-badge.laobi.icu/badge?page_id=m255525.shopstartuptoolkit';
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const openModal=h=>{$('modalBox').innerHTML=h;$('modal').classList.add('show');const f=$('modalBox').querySelector('button,a,input');if(f)f.focus()};
+const closeModal=()=>$('modal').classList.remove('show');
+let tT;const toast=m=>{const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);clearTimeout(tT);tT=setTimeout(()=>t.remove(),3000)};
+const WARN='<h2>⚠ 使用警語</h2><ul>'+
+ '<li>租金占比、食材成本率、人事成本率、主要成本率等燈號門檻，是餐飲業常見的<b>一般經驗值</b>，不是法規或官方統計；地點、品項與經營方式不同差異很大，請依自己的狀況判斷。</li>'+
+ '<li>本工具不是會計、稅務、法律或投資建議。營收、損益、損益兩平與回本期都是依你填的數字推估，實際以帳務、會計師與主管機關意見為準。</li>'+
+ '<li>開店前置清單中的登記、食品業者登錄、消防與招牌等規定，各縣市做法可能不同，請以當地主管機關公告為準；貸款名稱與條件請以主辦單位最新公告為準。</li>'+
+ '<li>四個完整範例（早午餐店、咖啡館、麵食館、便當店）的店名、地點與數字都是虛構的教學案例。</li>'+
+ '<li>資料只存在這台裝置的瀏覽器，不會上傳；換裝置前請先在 ⚙ 下載備份檔。</li>'+
+ '<li>本工具為非官方工具，與 YouTube、Google、Obsidian 等文中提到的服務無隸屬或合作關係；這些名稱為其所有者的商標。</li></ul>';
+const showWarn=()=>openModal(WARN+'<div class="vstack"><button class="btn" data-act="close">我知道了</button></div>');
+const sec=(id,t,v,b)=>`<details class="set-sec" data-sec="${id}"><summary><span class="sst">${t}</span><span class="ssv">${esc(v)}</span></summary><div class="set-body">${b}</div></details>`;
+function openSettings(){const xl=lg('fsize')==='xl';
+ openModal('<h2>⚙ 常用設定</h2>'+
+ sec('data','資料','只存在這台裝置','<p class="note">換電腦或手機前先下載備份檔，再到新裝置還原。</p><div class="vstack"><button class="btn" data-act="backup">下載備份檔</button><button data-act="restore">從備份檔還原</button><button data-act="wipe" style="color:var(--red)">清除全部資料</button></div><input type="file" id="restoreFile" accept=".json,application/json" hidden>')+
+ sec('view','顯示',xl?'大字':'標準字',`<div class="vstack"><button ${xl?'':'class="btn"'} data-fs="m">標準字</button><button ${xl?'class="btn"':''} data-fs="xl">大字</button></div>`)+
+ sec('about','關於本工具','','<p>開店創業工具包：配合創業顧問課程 EP.07～EP.12 的六個互動練習工具。</p><p>👤 創作者 Mark Tsai（蔡豐全）<br><a href="manual.html#creator">創作者資料與聯絡方式</a></p><div class="vstack"><a href="manual.html">📖 操作手冊</a><button data-act="warn">⚠ 使用警語</button>'+(standalone?'':'<button data-act="install">📲 加入主畫面</button>')+`</div><p class="note" style="margin-top:8px">訪客數 <img src="${COUNTER}" alt="訪客次數" height="20" loading="lazy" style="vertical-align:middle"></p>`)+
+ '<div class="vstack"><button class="btn" data-act="close">關閉</button></div>');
+ let op=[];try{op=JSON.parse(lg('fold')||'[]')}catch(e){}
+ document.querySelectorAll('.set-sec').forEach(d=>{d.open=op.includes(d.dataset.sec);d.addEventListener('toggle',()=>ls('fold',JSON.stringify([...document.querySelectorAll('.set-sec')].filter(x=>x.open).map(x=>x.dataset.sec))))});
+ $('restoreFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const j=JSON.parse(t);if(j.app!=='shop-startup-toolkit'||!j.state||!j.state.site)throw 0;S=j.state;for(const k in DEF)if(!S[k])S[k]=JSON.parse(JSON.stringify(DEF[k]));save();rPrep();rSite();rRent();rMenu();rChk();rOgsm();closeModal();toast('已從備份檔還原')}).catch(()=>toast('這不是本工具的備份檔'))});}
+const applyView=()=>{document.documentElement.dataset.fsize=lg('fsize')==='xl'?'xl':'m'};
+function today(){const d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+const ACT={settings:openSettings,warn:showWarn,close:closeModal,
+ backup(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'shop-startup-toolkit',v:1,saved:new Date().toISOString(),state:S},null,1)],{type:'application/json'}));a.download='開店創業工具包備份-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('已下載備份檔')}catch(e){toast('這個環境不允許下載，請改用各頁的「複製」按鈕')}},
+ restore(){$('restoreFile').click()},
+ wipe(){openModal('<h2>清除全部資料？</h2><p>這台裝置上的資料都會刪掉並回到預設範例，無法復原。建議先下載備份檔。</p><div class="vstack"><button class="btn" data-act="wipeYes">確定清除</button><button data-act="close">取消</button></div>')},
+ wipeYes(){try{localStorage.removeItem(KEY)}catch(e){}S=JSON.parse(JSON.stringify(DEF));rPrep();rSite();rRent();rMenu();rChk();rOgsm();closeModal();toast('已清除')},
+ install(){if(window._dp){window._dp.prompt();window._dp.userChoice.then(()=>{window._dp=null})}else openModal('<h2>📲 加入主畫面</h2><p>'+(ios?'請按 Safari 下方的「分享」圖示，選「加入主畫面」。':'請按瀏覽器網址列右側的安裝圖示，或右上角選單的「安裝應用程式／加到主畫面」。')+'</p><div class="vstack"><button class="btn" data-act="close">知道了</button></div>')}};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act],[data-fs]');if(!el){if(e.target.id==='modal')closeModal();return}
+ if(el.dataset.fs){ls('fsize',el.dataset.fs);applyView();openSettings();return}
+ if(el.tagName==='A')e.preventDefault();if(ACT[el.dataset.act])ACT[el.dataset.act]()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('show'))closeModal()});
+$('foot').innerHTML='👤 創作者 Mark Tsai（蔡豐全）・<a href="manual.html">📖 操作手冊</a>・<a href="#" data-act="warn">⚠ 使用警語</a>'+(standalone?'':'・<a href="#" data-act="install">📲 加入主畫面</a>')+`<br><img src="${COUNTER}" alt="訪客次數" height="20" loading="lazy" style="vertical-align:middle;margin-top:6px">`;
+/* 跑馬燈（工作區共用公告，不可關） */
+(function initMarquee(){const URL_='https://script.google.com/macros/s/AKfycbwKX0DNNbY8y4nf90BFTHtxgfqJcHHcZasRrgycl4QAe52_hkjMWSkYk4xOsqU-JPCROw/exec';
+ const bar=$('marqueeBar'),track=$('marqueeTrack');let last=null;
+ const addText=(c,text)=>{const re=/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;let li=0,m;while((m=re.exec(text))){if(m.index>li)c.appendChild(document.createTextNode(text.slice(li,m.index)));const a=document.createElement('a');a.href=m[2];a.textContent=m[1];a.target='_blank';a.rel='noopener noreferrer';a.style.color='inherit';c.appendChild(a);li=re.lastIndex}if(li<text.length)c.appendChild(document.createTextNode(text.slice(li)))};
+ const render=items=>{if(!items||!items.length)return;const k=JSON.stringify(items);if(k===last)return;last=k;track.innerHTML='';const fr=document.createDocumentFragment();const pass=()=>items.forEach((it,i)=>{if(i)fr.appendChild(document.createTextNode('　★　'));addText(fr,String(it))});pass();fr.appendChild(document.createTextNode('　★　'));pass();track.appendChild(fr);bar.classList.add('show');document.body.classList.add('has-marquee');track.style.animationDuration=Math.max(track.scrollWidth/2/60,12)+'s'};
+ const fetchM=()=>{try{fetch(URL_,{method:'POST',body:JSON.stringify({serial:''})}).then(r=>r.json()).then(d=>{if(d&&Array.isArray(d.marquee)&&d.marquee.length){ls('marquee',JSON.stringify(d.marquee));render(d.marquee)}}).catch(()=>{})}catch(e){}};
+ try{render(JSON.parse(lg('marquee')||'[]'))}catch(e){}fetchM();setInterval(fetchM,20*60*1000)})();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._dp=e});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+applyView();
+if(!lg('warnSeen')){ls('warnSeen','1');showWarn()}
+window._tool={get S(){return S},menuCalc,rentCalc,chkCalc,siteCalc};
+}
+</script>
+</body>
+</html>
